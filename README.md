@@ -18,6 +18,13 @@ Additional API documentation generated with [JSDoc3](http://usejsdoc.org/) will 
 NOH library depends on jQuery. TODO: Limit jQuery usage for NOH to be able to work with SVG or other elements (not only html)
 [jQuery SVG problems](http://stackoverflow.com/questions/3642035/jquerys-append-not-working-with-svg-element)
 
+## Development
+
+Use Node.js 22.15 or later. Run `npm ci` to install the locked dependencies,
+`npm run build` to create the browser bundles in `dist/`, and
+`npm start` to serve the tests at `http://127.0.0.1:8080/noh_tests.html`.
+Run `npm run check` for the Closure Compiler checks.
+
 __The simplest example:__
 
 Instead of HTML code like:

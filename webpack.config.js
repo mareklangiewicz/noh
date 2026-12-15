@@ -44,4 +44,18 @@ var nohTestsDevConfig = {
     module: { rules: rules }
 };
 
-module.exports = [nohConfig, nohDocConfig, nohExampleConfig, nohTestsConfig, nohTestsDevConfig];
+module.exports = (env = {}) => {
+    if (!env.WEBPACK_SERVE) {
+        return [nohConfig, nohDocConfig, nohExampleConfig, nohTestsConfig, nohTestsDevConfig];
+    }
+
+    return {
+        ...nohTestsDevConfig,
+        output: { ...nohTestsDevConfig.output, filename: 'noh_tests.js', publicPath: '/dist/' },
+        devServer: {
+            host: '127.0.0.1',
+            open: ['/noh_tests.html'],
+            static: { directory: __dirname, serveIndex: false }
+        }
+    };
+};
