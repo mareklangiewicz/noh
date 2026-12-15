@@ -17,27 +17,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run --silent build -- --stats verbose --json "$RUNNER_TEMP/webpack-stats.json"
+      - run: npm run build -- --env verifyBundles
       - name: Check bundled jQuery
         shell: bash
         run: |
-          node - "$RUNNER_TEMP/webpack-stats.json" <<'NODE'
-          const stats = require(process.argv[2]);
-          function allModules(modules = []) {
-            return modules.flatMap(module => [
-              module,
-              ...allModules(module.modules),
-              ...allModules(module.children)
-            ]);
-          }
-          for (const build of stats.children?.length ? stats.children : [stats]) {
-            const names = allModules(build.modules).map(module => module.name).filter(Boolean);
-            const jquery = names.filter(name => /\/node_modules\/jquery\/(dist|dist-module)\/jquery(?:\.module)?\.js$/.test(name));
-            if (jquery.length !== 1) {
-              throw new Error(`Expected one jQuery module in ${build.assets.map(asset => asset.name).join(', ')}, found ${jquery.length}. Modules: ${names.join(', ')}`);
-            }
-          }
-          NODE
           expected=$(node -p "require('./node_modules/jquery/package.json').version")
           for bundle in dist/*.js; do
             files=("$bundle")

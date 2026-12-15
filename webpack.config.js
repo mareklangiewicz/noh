@@ -44,9 +44,25 @@ var nohTestsDevConfig = {
     module: { rules: rules }
 };
 
+const verifyJQuery = {
+    apply(compiler) {
+        compiler.hooks.compilation.tap('VerifyJQuery', compilation => {
+            compilation.hooks.finishModules.tap('VerifyJQuery', modules => {
+                const jquery = [...modules].filter(module =>
+                    /[\\/]node_modules[\\/]jquery[\\/](dist|dist-module)[\\/]jquery(?:\.module)?\.js$/.test(module.resource)
+                );
+                if (jquery.length !== 1) {
+                    compilation.errors.push(new Error(`Expected one jQuery module in ${compiler.options.output.filename}, found ${jquery.length}`));
+                }
+            });
+        });
+    }
+};
+
 module.exports = (env = {}) => {
     if (!env.WEBPACK_SERVE) {
-        return [nohConfig, nohDocConfig, nohExampleConfig, nohTestsConfig, nohTestsDevConfig];
+        const builds = [nohConfig, nohDocConfig, nohExampleConfig, nohTestsConfig, nohTestsDevConfig];
+        return env.verifyBundles ? builds.map(build => ({ ...build, plugins: [verifyJQuery] })) : builds;
     }
 
     return {
