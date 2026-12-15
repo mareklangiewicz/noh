@@ -23,16 +23,18 @@ jobs:
         run: |
           node - "$RUNNER_TEMP/webpack-stats.json" <<'NODE'
           const stats = require(process.argv[2]);
-          function jqueryModules(modules = []) {
+          function allModules(modules = []) {
             return modules.flatMap(module => [
-              ...(module.name?.endsWith('/node_modules/jquery/dist/jquery.js') ? [module.name] : []),
-              ...jqueryModules(module.modules)
+              module,
+              ...allModules(module.modules),
+              ...allModules(module.children)
             ]);
           }
           for (const build of stats.children?.length ? stats.children : [stats]) {
-            const modules = jqueryModules(build.modules);
-            if (modules.length !== 1) {
-              throw new Error(`Expected one jQuery module in ${build.assets.map(asset => asset.name).join(', ')}, found ${modules.length}`);
+            const names = allModules(build.modules).map(module => module.name).filter(Boolean);
+            const jquery = names.filter(name => /\/node_modules\/jquery\/(dist|dist-module)\/jquery(?:\.module)?\.js$/.test(name));
+            if (jquery.length !== 1) {
+              throw new Error(`Expected one jQuery module in ${build.assets.map(asset => asset.name).join(', ')}, found ${jquery.length}. Modules: ${names.join(', ')}`);
             }
           }
           NODE
