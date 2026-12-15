@@ -118,6 +118,7 @@ function noh_tests() {
   );
 }
 
+module.exports = noh_tests;
 
 
 var tests = {};

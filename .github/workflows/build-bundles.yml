@@ -17,7 +17,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run check
       - run: npm run --silent build -- --stats verbose --json "$RUNNER_TEMP/webpack-stats.json"
       - name: Check bundled jQuery
         shell: bash
@@ -66,6 +65,7 @@ jobs:
           done
           cat "$RUNNER_TEMP/noh-dev-server.log" >&2
           exit 1
+      - run: npm run check
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-bundles
