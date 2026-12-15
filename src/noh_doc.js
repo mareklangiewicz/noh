@@ -81,13 +81,11 @@ function about() {
     noh.p("TODO: about initialization; about options; about pollute:true and why we should avoid it in bigger projects;"),
     noh.p("TODO: example that adds some dynamic behavoiur, and serves as a kind of template"),
     noh.p("TODO: About compiled versions of pages - min1, min2, min3"),
-    noh.p("The NOH library requires a jQuery library. (tested on: jquery-1.10.2.js)"),
-    noh.p("Please check the ", noh.a({href:'noh_tests.html'}, noh.b("noh_tests.html")), " file! It demonstrates all available elements in action."),
-    noh.p("Additional API documentation generated with ",
-      noh.a({href:'http://usejsdoc.org/'}, "jsdoc3"),
-      " will be available here: ",
-      noh.a({href:'apidoc/index.html'}, "NOH API documentation")
-    )
+    noh.p("The NOH library requires jQuery. This page uses jQuery " + $.fn.jquery + "."),
+    noh.p("See the ", noh.a({href:'noh_tests.html'}, "live tests"), " and the ",
+      noh.a({href:'noh_example.html'}, "small browser example"), "."),
+    noh.p("The ", noh.a({href:'https://github.com/mareklangiewicz/noh/blob/master/src/noh.js'}, "NOH source"),
+      " includes JSDoc comments for the API.")
   );
 };
 

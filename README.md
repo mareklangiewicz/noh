@@ -13,7 +13,7 @@ User can easely use those basic and more advanced elements as a blocks to constr
 
 Please check the files: `noh_example.js` (and `noh_example.html`) for full (but simple) working example.
 Main documentation with introduction and examples is available here: [NOH library documentation](noh_doc.html)
-Additional API documentation generated with [JSDoc3](http://usejsdoc.org/) will be available here: [NOH API documentation](apidoc/index.html)
+The [NOH source](src/noh.js) includes JSDoc comments for the API.
 
 NOH library depends on jQuery. TODO: Limit jQuery usage for NOH to be able to work with SVG or other elements (not only html)
 [jQuery SVG problems](http://stackoverflow.com/questions/3642035/jquerys-append-not-working-with-svg-element)
